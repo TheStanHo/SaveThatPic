@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s);
 const photo=new Image();
 async function originalPhoto(){
-  const response=await fetch('lake.jpg');
+  const response=await fetch('lake.jpg',{priority:'high'});
   if(!response.ok)throw Error('Sample unavailable');
   return response.blob();
 }
@@ -41,6 +41,12 @@ function build(a,focus=false){
   link.href=url;
   link.download=filename;
   link.click();
+  // A website can observe the request, not whether Chrome completed the download.
+  const invite=$('#invite');
+  if(invite.hidden){
+   invite.hidden=false;
+   invite.scrollIntoView({block:'nearest'});
+  }
  };
 
  function render(delay=0){

@@ -152,12 +152,33 @@ header,footer{gap:12px;font-size:13px}.brand{font-size:18px}
 @media(forced-colors:active){.compare:focus-within{outline:3px solid Highlight;outline-offset:-4px}}
 
 
+/* Installation links */
+header .install{
+  min-height:44px;padding:0 18px;border-radius:9px;font-weight:700;
+  background:var(--action);color:var(--on-action);white-space:nowrap;
+}
+header .install:hover{background:var(--hover)}
 .hint{font-size:15px;color:var(--soft);margin-top:16px;text-wrap:balance}
 .hint b{color:var(--ink)}
 #demo{padding-top:14px}
 #demo>p{max-width:66ch;margin-top:12px}
 #surface .stage,#surface .editor{margin-top:18px}
+#invite{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 8px;
+ margin-top:14px;padding:7px 10px;border-radius:10px;background:var(--mint);scroll-margin:14px}
+#invite .install{display:inline-flex;align-items:center;font-weight:700;color:var(--action);min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#invite .install:hover{color:var(--ink)}
 @media(max-width:600px){
+ header a[href="privacy.html"]{display:none}
  header.wrap{gap:6px}
+ header .install{padding-inline:12px;font-size:14px}
  .hint{font-size:14px;margin-top:12px}
+ #invite{font-size:15px;padding:12px 6px 3px}
 }
+@media(max-width:370px){
+ header .install{padding-inline:9px;font-size:13px}
+ header.wrap{gap:2px}
+}
+header .install{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.install.inline{display:flex;align-items:center;min-height:44px;width:fit-content;max-width:100%;margin-top:6px;text-align:left;padding:0;font:inherit;font-weight:700;color:var(--action);text-decoration:underline}
+.install.inline:hover{color:var(--ink)}
+@media(max-width:480px){header .install svg{display:none}}
