@@ -79,3 +79,5 @@
 }
 
 .combined footer a { display:flex; align-items:center; min-height:44px }
+
+.related {color:var(--action); text-decoration:underline; text-underline-offset:3px}

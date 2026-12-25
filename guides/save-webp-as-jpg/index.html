@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Save WebP as JPG in Chrome | SaveThatPic</title>
+<meta name="description" content="Save WebP as JPG in Chrome with SaveThatPic’s right-click menu. Try the sample photo to compare JPG quality and file size before you install.">
+<link rel="canonical" href="https://savethatpic.stanho.dev/guides/save-webp-as-jpg/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SaveThatPic">
+<meta property="og:url" content="https://savethatpic.stanho.dev/guides/save-webp-as-jpg/">
+<meta property="og:title" content="How to Save WebP as JPG in Chrome">
+<meta property="og:description" content="Save WebP as JPG in Chrome with SaveThatPic’s right-click menu. Try the sample photo to compare JPG quality and file size before you install.">
+<meta property="og:image" content="https://savethatpic.stanho.dev/share.png">
+<meta property="og:image:alt" content="SaveThatPic for Chrome. Right-click to save images as JPG, PNG or WebP.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Save WebP as JPG in Chrome">
+<meta name="twitter:description" content="Save WebP as JPG in Chrome with SaveThatPic’s right-click menu. Try the sample photo to compare JPG quality and file size before you install.">
+<meta name="twitter:image" content="https://savethatpic.stanho.dev/share.png">
+<meta name="twitter:image:alt" content="SaveThatPic for Chrome. Right-click to save images as JPG, PNG or WebP.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to Save WebP as JPG in Chrome",
+      "description": "Save WebP as JPG in Chrome with SaveThatPic’s right-click menu. Try the sample photo to compare JPG quality and file size before you install.",
+      "mainEntityOfPage": "https://savethatpic.stanho.dev/guides/save-webp-as-jpg/",
+      "image": "https://savethatpic.stanho.dev/share.png",
+      "author": {"@type":"Organization","name":"SaveThatPic","url":"https://savethatpic.stanho.dev/"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"SaveThatPic","item":"https://savethatpic.stanho.dev/"},
+        {"@type":"ListItem","position":2,"name":"How to Save WebP as JPG in Chrome","item":"https://savethatpic.stanho.dev/guides/save-webp-as-jpg/"}
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="../../favicon.ico">
+<link rel="stylesheet" href="../save-webp-as-png/guide.css">
+<link rel="stylesheet" href="jpg.css">
+<script src="jpg.js" defer></script>
+</head>
+<body id="top" data-view="combined">
+<header>
+<a class="brand" href="../../"><img src="../../mark.png" alt="" width="38" height="38">SaveThatPic</a>
+<a class="help" href="#faq">FAQ</a>
+<a class="install" href="https://chromewebstore.google.com/detail/kdnhbplllegmpiebjmgnmkdhnbilnipo?utm_source=savethatpic&amp;utm_medium=referral&amp;utm_campaign=webp-to-jpg-guide" target="_blank" rel="noopener noreferrer">Add to Chrome <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+</header>
+<main>
+<div class="hero">
+<div class="copy">
+<h1>How to save <em>WebP as JPG</em> in Chrome</h1>
+<p class="lead">With SaveThatPic installed, right&#8209;click a WebP image and choose <strong>SaveThatPic → Save as JPG</strong>.<span>Try the sample without installing. Drag to compare, adjust JPG quality or pick a size limit.</span></p>
+</div>
+<div class="demo">
+<div class="photo">
+<img id="original" alt="Wooden boathouse on Lago di Braies beneath cloud-covered mountains" width="1200" height="800">
+<img id="result" alt="" width="1200" height="800">
+<span class="badge left"></span><span class="badge right"></span>
+<div id="separator"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="var(--lemon)"/><path d="m17 15-6 6 6 6m8-12 6 6-6 6" stroke="#102f2c" stroke-width="2" fill="none"/></svg></div>
+<input id="split" disabled type="range" min="0" max="100" value="50" aria-label="Reveal more of the original WebP">
+</div>
+<div class="settings">
+<div class="quality">
+<label for="quality"><span id="qualityLabel">JPG quality</span> <output id="percent">80%</output></label>
+<input id="quality" disabled type="range" min="15" max="100" value="80">
+</div>
+<label class="cap">Size limit
+<select id="cap" disabled aria-label="JPG size limit">
+  <option value="0">No limit</option>
+  <option value="30">30 KB</option>
+  <option value="60">60 KB</option>
+  <option value="100">100 KB</option>
+</select>
+</label>
+<div class="stats"><b id="size"></b><span id="detail"></span></div>
+<button class="primary" id="download" disabled><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Save sample as JPG</button>
+<div id="resize" hidden><span id="reason"></span><button id="width" type="button"></button></div>
+</div>
+</div>
+<div class="caption"><span id="status" role="status">Preparing sample…</span>
+<span>Lago di Braies · <a href="https://unsplash.com/photos/brown-house-near-body-of-water-zAjdgNXsMeg" target="_blank" rel="noopener noreferrer">Luca Bravo on Unsplash</a></span></div>
+</div>
+<section class="how">
+<h2>Save photos from websites</h2>
+<div><div id="instructions">
+<ol><li>Add SaveThatPic to Chrome on your computer.</li>
+<li>Right-click a WebP image and choose <strong>SaveThatPic → Save as JPG</strong>.</li></ol>
+<p><strong>Need to meet an upload limit?</strong> Choose <b>More options → JPG</b> and enter the size limit in KB. If the file is still too large, lower <b>Max width</b>.</p>
+</div>
+<p class="notice">On your first web save, review how SaveThatPic uses the image address before continuing.</p>
+<a class="install" href="https://chromewebstore.google.com/detail/kdnhbplllegmpiebjmgnmkdhnbilnipo?utm_source=savethatpic&amp;utm_medium=referral&amp;utm_campaign=webp-to-jpg-guide" target="_blank" rel="noopener noreferrer">Add to Chrome</a>
+<small>Free · No account required · Converted locally in Chrome</small></div>
+</section>
+<section class="faq" id="faq"><h2>Common questions</h2><div>
+<details><summary>Why does Chrome save images as WebP?</summary><p>Chrome usually saves the file the website provides. Many sites use WebP to keep photos small. JPG is useful when an app or upload form won’t accept WebP.</p></details>
+<details><summary>Can I just rename .webp to .jpg?</summary><p>Renaming changes the filename. The image data stays in WebP format. SaveThatPic converts the actual image to JPEG. JPG and JPEG are the same format.</p></details>
+<details><summary>Can I convert a WebP file already on my computer?</summary><p>Yes. Open SaveThatPic, select <b>Choose image</b> and pick your WebP file. Choose <b>JPG</b>, then select <b>Download</b>.</p></details>
+<details><summary>What JPG quality should I use?</summary><p>Start at 80% for photos. Raise it if fine details look blurry, or lower it if the file is too large. A JPG can be larger than the original WebP.</p></details>
+<details><summary>What happens to a transparent background?</summary><p>SaveThatPic fills transparent areas with white for JPG. To keep transparency, <a href="../save-webp-as-png/">save the WebP as PNG</a>.</p></details>
+</div></section>
+</main>
+<footer><b>SaveThatPic</b><a href="../../privacy.html">Privacy policy</a><a href="#top">Back to top</a></footer>
+</body></html>

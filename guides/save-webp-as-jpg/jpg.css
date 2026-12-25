@@ -1,0 +1,110 @@
+.help{min-width:44px;justify-content:center}
+.hero{margin:36px auto 0}
+.copy{text-align:center;margin:0 auto 30px}
+.lead{margin:15px auto 0;font-size:19px;max-width:64ch;text-wrap:balance}
+.photo{position:relative;overflow:hidden;aspect-ratio:1.65;background:#102f2c;border-radius:16px;--cut:50%;isolation:isolate}
+.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:16px;background:#092420ed;color:white;font-size:14px;font-weight:650;padding:7px 13px;border-radius:8px;pointer-events:none}
+.left{left:16px}.right{right:16px;color:var(--lemon)}
+.caption{justify-content:space-between;gap:4px 16px;flex-wrap:wrap;font-size:14px;color:var(--soft);padding-top:8px}
+.caption a,.faq a{text-decoration:underline;display:inline-flex;align-items:center;min-height:44px}
+.primary{display:inline-flex;gap:10px;font-weight:700;min-height:49px}
+button:disabled{opacity:.55;cursor:wait}
+.how p+p{margin-top:12px}
+.how .install{margin-top:20px;display:inline-flex}
+.faq{margin-top:0}
+.settings{display:flex;align-items:center;gap:32px}
+.stats{display:grid;gap:2px}
+#size{font-size:22px;letter-spacing:-.025em}
+#detail{color:var(--soft);font-size:15px}
+#split:focus-visible{outline-color:white;outline-offset:-6px;box-shadow:inset 0 0 0 4px #102f2c}
+[data-view=combined] .hero{max-width:1020px}
+[data-view=combined] .photo{aspect-ratio:2.55;border-radius:16px 16px 0 0}
+[data-view=combined] #result{clip-path:inset(0 0 0 var(--cut))}
+[data-view=combined] #separator{display:grid;place-content:center;position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:white;transform:translateX(-50%);box-shadow:1px 0 4px #08232280}
+[data-view=combined] #split{display:block;position:absolute;inset:0;margin:0;width:100%;height:100%;appearance:none;background:transparent;cursor:ew-resize}
+#split::-webkit-slider-thumb{appearance:none;width:1px;height:100%;background:transparent}
+[data-view=combined] .settings{background:var(--panel);border:1px solid var(--line);border-radius:0 0 16px 16px;padding:20px 28px;justify-content:space-between}
+[data-view=combined] .quality{display:grid;flex:1;max-width:410px}
+.quality label{display:flex;justify-content:space-between;font-weight:700}
+#percent{color:var(--action)}
+#quality{width:100%;margin:0;accent-color:var(--action);cursor:pointer;height:44px}
+@media(max-width:940px){
+ [data-view=combined] .settings{gap:18px;padding:16px}
+ .lead{font-size:17px}
+}
+@media(max-width:760px){
+ .hero{margin-top:18px}
+ .copy{margin-bottom:20px}
+ h1{font-size:clamp(33px,7vw,45px)}
+ .lead{font-size:16px;margin-top:12px}
+ [data-view=combined] .photo{aspect-ratio:1.35;min-height:0;height:auto}
+ [data-view=combined] .settings{display:grid;gap:12px;grid-template-columns:1fr}
+ [data-view=combined] .quality{max-width:none}
+ .badge{font-size:12px;top:10px;padding:6px 8px}
+ .left{left:10px}.right{right:10px}
+ .caption{font-size:13px;justify-content:center;text-align:center}
+ .caption span{width:100%}
+ #detail{font-size:14px}
+ .how{padding-top:24px;margin-top:22px}
+}
+@media(max-width:360px){nav{gap:10px;font-size:12px}.limits button{font-size:14px}}
+
+[data-view=combined] h1{font-size:clamp(33px,5.5vw,56px)}
+.photo .badge{z-index:1}
+p:not(.lead){text-wrap:pretty}
+
+.cap { display:none }
+[data-view=combined] .cap { display:grid; gap:5px; font-weight:700 }
+#cap { background:var(--paper); color:var(--ink); font:inherit; font-weight:500; cursor:pointer; border:1px solid var(--edge); border-radius:8px; min-height:44px; padding:0 10px; min-width:128px }
+#cap:hover { border-color:var(--action) }
+[data-view=combined] .settings { display:grid; grid-template-columns:minmax(190px,1fr) auto minmax(204px,auto) auto; gap:26px }
+[data-view=combined] .stats { align-self:center }
+[data-view=combined] .quality { max-width:none; gap:5px }
+[data-view=combined] .lead { max-width:58ch }
+@media(max-width:1050px){
+ [data-view=combined] .settings { grid-template-columns:1fr auto; gap:14px 24px }
+ [data-view=combined] .cap { justify-self:end }
+ [data-view=combined] .stats { grid-column:1 }
+}
+@media(max-width:760px){
+ [data-view=combined] .settings { grid-template-columns:1fr auto; gap:12px }
+ [data-view=combined] .stats, [data-view=combined] #download { grid-column:1/-1 }
+ [data-view=combined] .stats { border-top:1px solid var(--line); padding-top:10px }
+ #cap { min-width:98px; padding:0 5px }
+ .quality label, .cap { font-size:14px }
+}
+@media(max-width:400px){
+ [data-view=combined] .quality label { font-size:13px }
+}
+@media(max-width:360px){
+ [data-view=combined] .settings { padding:12px; gap:10px }
+}
+
+[data-view=combined] .lead { max-width:70ch }
+.lead span { display:block; font-size:.88em; margin-top:6px }
+.lead strong { text-wrap:balance }
+[data-view=combined] .photo #separator {
+  inset:0; width:auto; background:none; box-shadow:none; transform:none; pointer-events:none;
+}
+[data-view=combined] #separator::before {
+  content:""; position:absolute; inset-block:0; left:var(--cut); width:2px;
+  transform:translateX(-50%); background:white; box-shadow:1px 0 4px #08232280;
+}
+[data-view=combined] #separator svg {
+  position:absolute; top:50%; left:clamp(25px,var(--cut),100% - 25px); transform:translate(-50%,-50%);
+}
+[data-view=combined] .photo:has(#split:disabled) :is(#separator,.badge) { display:none }
+[data-view=combined] :is(#quality,#cap,#split):disabled { cursor:default; opacity:.55 }
+[data-view=combined] #status { text-wrap:pretty }
+#status { position:relative }
+#status .srOnly { position:absolute; left:0; top:0; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap }
+
+#resize { grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding-top:10px; border-top:1px solid var(--line); font-size:15px }
+#width { background:var(--mint); color:var(--action); padding:0 16px; min-height:44px; font-weight:700; border-radius:8px }
+#width:hover { text-decoration:underline }
+.how small { display:block; margin-top:10px; text-wrap:balance }
+#instructions ol { margin-bottom:18px }
+.notice { margin-top:14px; font-size:14px }
+.lead strong { white-space:nowrap }
+@media(max-width:760px){ #resize { justify-content:center; text-align:center } .lead strong {white-space:normal} }
