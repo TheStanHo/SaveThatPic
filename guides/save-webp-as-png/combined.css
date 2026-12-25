@@ -64,16 +64,8 @@
 }
 
 .try { margin:0 auto 14px; text-align:center; text-wrap:balance; font-size:15px }
-.combined .how { margin-top:26px }
-.how .notice { margin-top:10px; font-size:14px }
-.invitation { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:32px; background:var(--mint); border-radius:16px }
-.invitation h2 { font-size:clamp(24px,2.4vw,32px) }
-.invitation p { margin-top:10px; max-width:52ch; text-wrap:pretty }
-.invitation div:last-child { display:grid; justify-items:center; gap:10px; text-align:center; text-wrap:balance; max-width:32ch }
-.invitation .install { min-width:190px }
 .combined .faq { margin-top:0; border:0 }
 @media(max-width:900px){
-  .invitation { flex-direction:column; text-align:center; padding:24px 16px; gap:18px; text-wrap:balance }
   .try { font-size:14px }
   .combined .intro { text-wrap:pretty }
 }

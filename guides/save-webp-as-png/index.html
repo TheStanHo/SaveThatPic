@@ -38,7 +38,8 @@
 }
 </script>
 <link rel="icon" href="../../favicon.ico"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="combined.css">
-<script src="lighthouse.js" defer></script><script src="guide.js" defer></script></head>
+<script src="lighthouse.js" defer></script><script src="guide.js" defer></script><link rel="stylesheet" href="../guide-instructions.css">
+</head>
 <body class="combined" id="top">
 
 <header><a class="brand" href="../../"><img src="../../mark.png" alt="" width="38" height="38">SaveThatPic</a><a class="help" href="#help">FAQ</a><a class="install" href="https://chromewebstore.google.com/detail/kdnhbplllegmpiebjmgnmkdhnbilnipo?utm_source=savethatpic&amp;utm_medium=referral&amp;utm_campaign=webp-to-png-guide" target="_blank" rel="noopener noreferrer">Add to Chrome <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></header>
@@ -68,20 +69,19 @@
   </button>
 </div></div>
 <div class="bar"><div class="swatches" role="group" aria-label="Preview background"><span>Preview background</span><button class="paint" data-bg="Grid" title="Grid" aria-label="Grid background" aria-pressed="true"></button><button class="paint" data-bg="Navy" title="Navy" aria-label="Navy background" aria-pressed="false"></button><button class="paint" data-bg="Lemon" title="Lemon" aria-label="Lemon background" aria-pressed="false"></button><button class="paint" data-bg="White" title="White" aria-label="White background" aria-pressed="false"></button></div><div class="output"><p class="status" role="status">Preparing sample…</p></div></div></div>
-<section class="how">
-<h2>How to save a WebP image as PNG</h2>
+<section class="instructions how" id="steps" aria-labelledby="steps-heading">
+<h2 id="steps-heading">How to save WebP as PNG</h2>
+<div>
 <ol>
-<li><a href="https://chromewebstore.google.com/detail/kdnhbplllegmpiebjmgnmkdhnbilnipo?utm_source=savethatpic&amp;utm_medium=referral&amp;utm_campaign=webp-to-png-guide" target="_blank" rel="noopener noreferrer">Add the free SaveThatPic extension to Chrome</a>.</li>
-  <li><strong>Right-click a WebP image</strong><p>On a website, right-click the image and open the SaveThatPic menu.</p></li>
-  <li><strong>Choose Save as PNG</strong><p>Save the image to your computer. Any transparent areas stay transparent.</p>
-  <p class="notice">On your first web save, review how SaveThatPic uses the image address before continuing.</p></li>
+<li><a href="https://chromewebstore.google.com/detail/kdnhbplllegmpiebjmgnmkdhnbilnipo?utm_source=savethatpic&amp;utm_medium=referral&amp;utm_campaign=webp-to-png-guide" target="_blank" rel="noopener noreferrer" aria-label="Add SaveThatPic to Chrome (opens in a new tab)">Add SaveThatPic to Chrome</a>.</li>
+<li>Right-click a WebP image and open <strong>SaveThatPic</strong>.</li>
+<li>Choose <strong>Save as PNG</strong>.</li>
 </ol>
-</section>
-<section class="invitation">
-  <div><h2>Save images in the format you need</h2>
-  <p>Right-click to save images as PNG, JPG or WebP without opening another converter.</p></div>
-  <div><a class="install" href="https://chromewebstore.google.com/detail/kdnhbplllegmpiebjmgnmkdhnbilnipo?utm_source=savethatpic&amp;utm_medium=referral&amp;utm_campaign=webp-to-png-guide" target="_blank" rel="noopener noreferrer">Add to Chrome <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
-  <small>Free · No account required · Converted locally in Chrome</small></div>
+<p class="guide-tip"><strong>Tip</strong> If the WebP has a transparent background, the PNG keeps it.</p>
+<small>On your first save from a website, review how SaveThatPic uses the image address.</small>
+<a class="install" href="https://chromewebstore.google.com/detail/kdnhbplllegmpiebjmgnmkdhnbilnipo?utm_source=savethatpic&amp;utm_medium=referral&amp;utm_campaign=webp-to-png-guide" target="_blank" rel="noopener noreferrer" aria-label="Add to Chrome (opens in a new tab)">Add to Chrome <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+<small>Free · No account required · Converted locally in Chrome</small>
+</div>
 </section>
 <section class="faq" id="help"><h2>Common questions</h2><div>
 <details><summary>Why does Chrome save images as WebP?</summary><p>Many websites use WebP to reduce file sizes. Chrome usually saves the format the website supplies. SaveThatPic lets you choose PNG or JPG instead.</p></details>

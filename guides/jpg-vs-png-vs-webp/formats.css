@@ -53,7 +53,6 @@ figcaption a,#retry{display:inline-flex;min-height:44px;align-items:center}
  figcaption{font-size:12px;gap:4px}
  #file{font-size:18px}
  #save{width:100%}
- .how{margin-top:36px}
 }
 @media(max-width:380px){
  #goals button{font-size:13px;padding:4px 2px}
@@ -106,6 +105,4 @@ figcaption a,#retry{display:inline-flex;min-height:44px;align-items:center}
  .combined #goals button{font-size:12px}
 }
 
-#steps a{color:var(--action);font-weight:700;text-decoration:underline}
-#steps h2{font-size:clamp(26px,2.6vw,34px)}
 .combined .intro{max-width:63ch}

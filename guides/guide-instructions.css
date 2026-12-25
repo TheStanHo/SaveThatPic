@@ -1,0 +1,23 @@
+.instructions.how{display:grid;grid-template-columns:35% minmax(0,1fr);gap:6%;align-items:start;max-width:1140px;margin:40px auto 0;padding:44px 0;border-top:1px solid var(--line);text-align:left;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.instructions.how h2{font-size:clamp(28px,3vw,38px);line-height:1.1;margin:0}
+.instructions.how ol{margin:0;padding:0 0 0 1.45em}
+.instructions.how li{margin:0;padding-left:.3em}
+.instructions.how li+li{margin-top:16px}
+.instructions li::marker{font-weight:700;color:var(--action)}
+.instructions li a,.instructions .guide-tip a{color:var(--action);text-decoration:underline}
+.instructions li a{font-weight:650}
+.instructions.how small{display:block;font-size:14px;color:var(--soft);margin-top:12px;text-wrap:balance}
+.instructions.how .install{display:inline-flex;margin:22px 0 0;max-width:100%;min-height:46px;padding:6px 18px;text-align:center;text-decoration:none;color:var(--on)}
+.instructions.how .guide-tip{margin:16px 0 0;color:var(--soft)}
+.instructions.how .guide-tip strong{color:inherit;margin-inline-end:.35em}
+.instructions + .faq{margin-top:0}
+.instructions a:focus-visible{outline:3px solid var(--action);outline-offset:4px}
+@media(max-width:760px){
+ .instructions.how{grid-template-columns:minmax(0,1fr);gap:22px;padding:28px 0;margin-top:28px}
+}
+@media(max-width:420px){.instructions.how .install{width:100%}}
+@media(forced-colors:active){
+ .instructions a:focus-visible{outline:3px dashed Highlight}
+ .instructions.how .install{color:LinkText;border:1px solid LinkText;outline:none}
+ .instructions.how .install:focus-visible{outline:3px dashed Highlight}
+}

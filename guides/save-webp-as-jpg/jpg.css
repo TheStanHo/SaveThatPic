@@ -10,8 +10,6 @@
 .caption a,.faq a{text-decoration:underline;display:inline-flex;align-items:center;min-height:44px}
 .primary{display:inline-flex;gap:10px;font-weight:700;min-height:49px}
 button:disabled{opacity:.55;cursor:wait}
-.how p+p{margin-top:12px}
-.how .install{margin-top:20px;display:inline-flex}
 .faq{margin-top:0}
 .settings{display:flex;align-items:center;gap:32px}
 .stats{display:grid;gap:2px}
@@ -46,7 +44,6 @@ button:disabled{opacity:.55;cursor:wait}
  .caption{font-size:13px;justify-content:center;text-align:center}
  .caption span{width:100%}
  #detail{font-size:14px}
- .how{padding-top:24px;margin-top:22px}
 }
 @media(max-width:360px){nav{gap:10px;font-size:12px}.limits button{font-size:14px}}
 
@@ -103,8 +100,6 @@ p:not(.lead){text-wrap:pretty}
 #resize { grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding-top:10px; border-top:1px solid var(--line); font-size:15px }
 #width { background:var(--mint); color:var(--action); padding:0 16px; min-height:44px; font-weight:700; border-radius:8px }
 #width:hover { text-decoration:underline }
-.how small { display:block; margin-top:10px; text-wrap:balance }
-#instructions ol { margin-bottom:18px }
 .notice { margin-top:14px; font-size:14px }
 .lead strong { white-space:nowrap }
 @media(max-width:760px){ #resize { justify-content:center; text-align:center } .lead strong {white-space:normal} }

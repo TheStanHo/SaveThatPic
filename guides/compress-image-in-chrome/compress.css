@@ -36,7 +36,7 @@ select{font-size:15px}
 #spec{font-size:15px;margin-top:3px}
 #download{width:100%}
 #download:disabled{opacity:.55;cursor:default}
-#steps,#questions{display:grid;grid-template-columns:36% 1fr;gap:6%;padding:40px 0;border-top:1px solid var(--line)}
+#questions{display:grid;grid-template-columns:36% 1fr;gap:6%;padding:40px 0;border-top:1px solid var(--line)}
 li{padding-left:6px;margin-bottom:12px}
 li::marker{color:var(--action);font-weight:750}
 summary{padding:12px 0;font-weight:650}
@@ -55,13 +55,13 @@ details p{padding-bottom:16px}
 .limits{font-size:14px;gap:5px}
 }
 @media(max-width:800px){
-.workspace,#steps,#questions{display:block}
+.workspace,#questions{display:block}
 .workspace{max-width:580px;margin:12px auto 32px}
 figure{margin:18px 0 10px}
 .frame{aspect-ratio:1.75}
 h1{font-size:clamp(30px,6vw,40px)}
 #lead{font-size:16px;margin-top:10px}
-#steps,#questions{padding:26px 0}
+#questions{padding:26px 0}
 h2{margin-bottom:18px}
 }
 @media(max-width:480px){
@@ -114,12 +114,9 @@ figcaption{font-size:12px}
 .combined .rail[hidden]{display:block!important;visibility:hidden}
 .combined .rail{background:var(--line)}
 .combined .frame.unavailable :is(.divider,#slide,#afterSize){display:none}
-#storeLink{display:inline-flex;align-items:center;min-height:44px;color:var(--action);text-decoration:underline;font-weight:650}
 @media(max-width:380px){.combined .settings{column-gap:8px}.combined .width select{padding-inline:3px;font-size:14px}}
 
 
 #lead{max-width:68ch}
-#steps li a{color:var(--action);text-decoration:underline}
-#storeLink{margin-left:40px}
 .mock{flex-wrap:wrap}
 #entry{min-width:0;flex:1 1 85px}

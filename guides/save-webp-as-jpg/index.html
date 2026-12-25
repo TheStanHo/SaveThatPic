@@ -44,6 +44,7 @@
 <link rel="stylesheet" href="../save-webp-as-png/guide.css">
 <link rel="stylesheet" href="jpg.css">
 <script src="jpg.js" defer></script>
+<link rel="stylesheet" href="../guide-instructions.css">
 </head>
 <body id="top" data-view="combined">
 <header>
@@ -86,23 +87,25 @@
 <div class="caption"><span id="status" role="status">Preparing sample…</span>
 <span>Lago di Braies · <a href="https://unsplash.com/photos/brown-house-near-body-of-water-zAjdgNXsMeg" target="_blank" rel="noopener noreferrer">Luca Bravo on Unsplash</a></span></div>
 </div>
-<section class="how">
-<h2>Save photos from websites</h2>
-<div><div id="instructions">
+<section class="instructions how" id="steps" aria-labelledby="steps-heading">
+<h2 id="steps-heading">How to save WebP as JPG</h2>
+<div>
 <ol>
-<li><a href="https://chromewebstore.google.com/detail/kdnhbplllegmpiebjmgnmkdhnbilnipo?utm_source=savethatpic&amp;utm_medium=referral&amp;utm_campaign=webp-to-jpg-guide" target="_blank" rel="noopener noreferrer">Add the free SaveThatPic extension to Chrome</a>.</li>
-<li>Right-click a WebP image and choose <strong>SaveThatPic → Save as JPG</strong>.</li></ol>
-<p><strong><a href="../compress-image-in-chrome/">Compress a JPG for upload</a></strong> Choose <b>More options → JPG</b> and enter the size limit in KB. If the file is still too large, <a href="../resize-images-in-chrome/">reduce the image width</a> using <b>Max width</b>.</p>
+<li><a href="https://chromewebstore.google.com/detail/kdnhbplllegmpiebjmgnmkdhnbilnipo?utm_source=savethatpic&amp;utm_medium=referral&amp;utm_campaign=webp-to-jpg-guide" target="_blank" rel="noopener noreferrer" aria-label="Add SaveThatPic to Chrome (opens in a new tab)">Add SaveThatPic to Chrome</a>.</li>
+<li>Right-click a WebP image and open <strong>SaveThatPic</strong>.</li>
+<li>Choose <strong>Save as JPG</strong>.</li>
+</ol>
+<p class="guide-tip"><strong>Tip</strong> Transparent areas turn white. For smaller uploads, <a href="../compress-image-in-chrome/">set a file size limit</a>.</p>
+<small>On your first save from a website, review how SaveThatPic uses the image address.</small>
+<a class="install" href="https://chromewebstore.google.com/detail/kdnhbplllegmpiebjmgnmkdhnbilnipo?utm_source=savethatpic&amp;utm_medium=referral&amp;utm_campaign=webp-to-jpg-guide" target="_blank" rel="noopener noreferrer" aria-label="Add to Chrome (opens in a new tab)">Add to Chrome <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+<small>Free · No account required · Converted locally in Chrome</small>
 </div>
-<p class="notice">On your first web save, review how SaveThatPic uses the image address before continuing.</p>
-<a class="install" href="https://chromewebstore.google.com/detail/kdnhbplllegmpiebjmgnmkdhnbilnipo?utm_source=savethatpic&amp;utm_medium=referral&amp;utm_campaign=webp-to-jpg-guide" target="_blank" rel="noopener noreferrer">Add to Chrome</a>
-<small>Free · No account required · Converted locally in Chrome</small></div>
 </section>
 <section class="faq" id="faq"><h2>Common questions</h2><div>
 <details><summary>Why does Chrome save images as WebP?</summary><p>Chrome usually saves the file the website provides. Many sites use WebP to keep photos small. JPG is useful when an app or upload form won’t accept WebP.</p></details>
 <details><summary>Can I just rename .webp to .jpg?</summary><p>Renaming changes the filename. The image data stays in WebP format. SaveThatPic converts the actual image to JPEG. JPG and JPEG are the same format.</p></details>
 <details><summary>Can I convert a WebP file already on my computer?</summary><p>Yes. Open SaveThatPic, select <b>Choose image</b> and pick your WebP file. Choose <b>JPG</b>, then select <b>Download</b>.</p></details>
-<details><summary>What JPG quality should I use?</summary><p>Start at 80% for photos. Raise it if fine details look blurry, or lower it if the file is too large. A JPG can be larger than the original WebP.</p></details>
+<details><summary>What JPG quality should I use?</summary><p>Start at 80% for photos. Raise it if fine details look blurry, or lower it if the file is too large. If the JPG is still too large, <a href="../resize-images-in-chrome/">reduce the image width</a>.</p></details>
 <details><summary>What happens to a transparent background?</summary><p>SaveThatPic fills transparent areas with white for JPG. To keep transparency, <a href="../save-webp-as-png/">save the WebP as PNG</a>. <a href="../jpg-vs-png-vs-webp/">Compare all three file types</a>.</p></details>
 </div></section>
 </main>

@@ -79,7 +79,4 @@ figcaption{font-size:12px}
 .failed .editor{text-align:center;margin:20px auto}
 .failed #result{border:none}
 .failed #retry{margin:auto;max-width:220px}
-.how .notice{margin:18px 0;font-size:15px;max-width:60ch}
-.how .install{display:inline-flex;text-decoration:none}
-.how+.faq{margin-top:0}
 [data-view=combined] #try{font-size:clamp(21px,2.1vw,28px)}
