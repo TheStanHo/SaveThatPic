@@ -182,3 +182,4 @@ header .install{text-decoration:none;display:inline-flex;align-items:center;just
 .install.inline{display:flex;align-items:center;min-height:44px;width:fit-content;max-width:100%;margin-top:6px;text-align:left;padding:0;font:inherit;font-weight:700;color:var(--action);text-decoration:underline}
 .install.inline:hover{color:var(--ink)}
 @media(max-width:480px){header .install svg{display:none}}
+.guideLink { display:flex; align-items:center; min-height:48px; font-weight:650; color:var(--action); text-decoration:underline; text-underline-offset:4px }

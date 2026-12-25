@@ -1,0 +1,121 @@
+@font-face{font-family:DM;src:url(../../dm.woff2);font-weight:100 1000;font-display:swap}
+:root{color-scheme:light;--paper:#f8faf6;--ink:#102f2c;--soft:#46615d;--action:#007567;--on:white;--line:#ccdcd7;--mint:#dbf4ed;--panel:#fff;--edge:#718c86;--grid:#e1ece7;--base:#f2f7f4;--lemon:#ffe16a;--navy:#4887ac}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0c1919;--ink:#f1faf7;--soft:#b0c8c4;--action:#79e1cc;--on:#0a2925;--line:#355451;--mint:#183e39;--panel:#182a2a;--edge:#85a6a0;--grid:#819c98;--base:#96b1ac}}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 DM,sans-serif;margin:0;scrollbar-color:var(--action) var(--paper);font-variant-numeric:tabular-nums}
+::selection{background:var(--lemon);color:#102f2c}
+[hidden]{display:none!important}
+a,button,summary{font:inherit;cursor:pointer;color:inherit;text-decoration:none;text-underline-offset:4px}
+button{background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--action);outline-offset:3px}
+nav,header,footer,.brand,.install,.primary,.save,.controls,.caption,.bar,.swatches,.formats,.sampleMenu b{display:flex;align-items:center}
+nav{justify-content:center;gap:22px;background:var(--panel);border-bottom:1px solid var(--line);color:var(--soft);font-size:14px}
+nav a,header a,footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:650}
+nav a[aria-current]{box-shadow:inset 0 -3px var(--action);color:var(--action)}
+nav a:hover,footer a:hover,.help:hover,summary:hover{text-decoration:underline}
+header,main,footer{width:min(89%,1140px);margin:auto}
+header,footer{min-height:88px;gap:30px;font-size:15px}
+.brand,footer b{margin-right:auto}
+.brand{gap:9px;letter-spacing:-.04em;font-size:24px;font-weight:820}
+.install,.primary,.save{min-height:46px;padding:0 18px;gap:9px;justify-content:center;background:var(--action);color:var(--on);border-radius:9px;font-weight:700}
+.install:hover,.primary:hover,.save:hover{filter:brightness(.91)}
+h1,h2,p,ol{margin:0}
+h1,h2{font-weight:770;letter-spacing:-.04em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(42px,5vw,70px)}
+em{font-style:normal;color:var(--action)}
+h2{font-size:clamp(28px,3vw,40px)}
+p,.status,.controls,small{color:var(--soft)}
+.center{margin:26px auto 30px;text-align:center}
+.intro{max-width:65ch;font-size:clamp(17px,1.45vw,20px);margin:16px auto 0;text-wrap:balance}
+strong{color:var(--ink)}
+.example{display:grid;place-items:center;position:relative;border-radius:16px;isolation:isolate}
+[data-bg=Grid],.paint[data-bg=Grid]:before{background:repeating-conic-gradient(var(--grid) 0 25%,var(--base) 25% 50%) 0/32px 32px}
+[data-bg=Navy],.paint[data-bg=Navy]:before{background:var(--navy)}
+[data-bg=Lemon],.paint[data-bg=Lemon]:before{background:var(--lemon)}
+[data-bg=White],.paint[data-bg=White]:before{background:white}
+.art{width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}
+.swatches{font-weight:650;font-size:15px;gap:3px;min-height:60px}
+.swatches span{margin-right:8px}
+button.paint{background:none;width:44px;height:44px;display:grid;place-items:center}
+.paint:before{content:"";width:26px;height:26px;border-radius:50%;border:1px solid var(--edge)}
+.paint[data-bg=Grid]:before{background-size:12px 12px}
+.paint[aria-pressed=true]:before,.paint:hover:before{outline:2px solid var(--action);outline-offset:2px}
+.status{font-size:14px;text-align:center}
+.lesson,.workbench,.faq,.how{display:grid;align-items:center;gap:6%;grid-template-columns:42% 52%}
+.lesson{margin:42px auto 0}
+.lesson h1{font-size:clamp(42px,4.3vw,62px)}
+.steps{margin-top:24px}
+.steps button{width:100%;display:flex;gap:14px;align-items:flex-start;text-align:left;font-size:18px;font-weight:700;padding:14px 0;border-top:1px solid var(--line)}
+.steps button span:first-child{min-width:31px;border-radius:50%;background:var(--mint);color:var(--action);text-align:center;line-height:31px}
+.steps button[aria-pressed=true] span:first-child{background:var(--action);color:var(--on)}
+.steps button:hover,.steps button[aria-pressed=true]{color:var(--action)}
+.steps small{display:block;font-size:16px;font-weight:440;margin-top:5px}
+.steps button[aria-pressed=false] small{display:none}
+.caption,.controls,.bar{justify-content:space-between;gap:12px}
+.caption{padding-bottom:12px}
+@media(min-width:681px) and (max-width:900px){.native{width:265px}}
+@media(max-width:680px){.native{width:min(54%,clamp(170px,52vw,250px))}}.controls{margin-top:14px}
+.primary{white-space:nowrap}
+.lesson .example{height:clamp(300px,32vw,420px);grid-template-rows:100%;grid-template-columns:100%;cursor:context-menu}
+.native{position:absolute;right:5%;width:min(55%,clamp(184px,28vw,350px));border-radius:10px}
+.native img{display:block;width:100%;border-radius:10px}
+.native:after{content:"";position:absolute;inset:17.8% 5% auto;height:10%;border:2px solid var(--lemon);border-radius:5px}
+.native:hover:after{background:#ffe16a24}
+.lesson .overlay .art{transform:translateX(-14%) scale(.7)}
+.lesson .status{margin-top:10px}
+.workbench,.practice,.expand,.how{max-width:1040px;margin:auto}
+.workbench{grid-template-columns:60% 40%;gap:0;background:var(--panel);border-radius:16px;overflow:hidden}
+.workbench .example,.practice .example{height:clamp(325px,30vw,406px);grid-template-rows:100%;grid-template-columns:100%}
+.workbench .example{border-radius:0}
+.workbench .swatches{justify-content:center}
+.tools{padding:30px;align-self:stretch;display:flex;flex-direction:column;gap:16px}
+.tools h2{font-size:32px}
+.formats{gap:6px}
+.formats button{flex:1;border-radius:8px;font-weight:700;border:1px solid var(--edge);min-height:46px}
+.formats button[aria-pressed=true],.formats button:hover{background:var(--mint);border-color:var(--action);color:var(--action);box-shadow:inset 0 0 0 1px var(--action)}
+.result{margin-top:auto}.save{min-height:52px}.result .status{margin-top:10px}
+.practice .art{width:62%;justify-self:start}
+.sampleMenu{position:absolute;right:8%;width:30%;padding:14px;background:var(--panel);box-shadow:0 10px 32px #05191545;border-radius:14px}
+.sampleMenu b{gap:9px;padding:6px 10px 15px}
+.sampleMenu button{width:100%;border-radius:8px;padding:13px 14px;display:flex;justify-content:space-between;text-align:left;background:var(--mint);font-weight:700;color:var(--action);border:1px solid var(--action)}
+.sampleMenu button:hover{background:var(--action);color:var(--on)}
+.sampleMenu small{display:block;padding:12px 10px 0;font-size:14px}
+.expand{margin-top:14px;border-top:1px solid var(--line)}
+summary{font-weight:680;padding:16px 0;min-height:48px;font-size:18px}
+summary::marker,li::marker{color:var(--action)}
+.how,.faq{margin-top:54px;padding:42px 0;border-top:1px solid var(--line);align-items:start;grid-template-columns:34% 60%}
+.how ol{padding-left:24px}.how li+li{margin-top:18px}
+.expand .how{margin:0;border:none;padding:12px 0}
+.faq{margin-bottom:18px}
+.faq summary{padding-top:10px}
+.faq details+details{border-top:1px solid var(--line);padding-top:6px}
+.faq p{margin-bottom:20px}
+footer{border-top:1px solid var(--line)}
+@media(max-width:900px){
+.lesson,.workbench,.faq,.how{grid-template-columns:100%;gap:20px}
+.lesson{margin-top:18px}.intro{font-size:17px}.lesson .intro{margin-left:0}
+.sampleMenu{right:4%;width:35%}.tools{padding:0 22px 24px}
+.workbench .example{height:320px}.lesson .example{height:340px}
+.faq,.how{margin-top:32px;padding:26px 0}
+}
+@media(max-width:680px){
+nav span,.help,.install svg{display:none}nav{gap:16px;font-size:13px}
+header,footer{gap:10px;min-height:72px;font-size:13px}
+.brand{font-size:18px;gap:5px}.brand img{width:28px;height:28px}
+.install{padding:0 10px;min-height:44px}
+.center{margin:14px auto 22px}
+h1,.lesson h1{font-size:clamp(34px,8.7vw,46px)}
+.intro{font-size:16px;margin-top:10px}
+.steps{margin-top:14px}.steps button{font-size:16px;padding:10px 0}
+.steps small,.controls,.caption{font-size:14px}
+.workbench .example,.lesson .example{height:clamp(212px,65vw,315px)}
+.practice .example{height:auto;display:flex;flex-direction:column;padding-bottom:16px}
+.practice .art{width:100%;height:clamp(196px,55vw,290px)}
+.sampleMenu{position:static;width:88%;padding:9px}.sampleMenu b{padding:2px 7px 8px}.sampleMenu small{padding:7px 8px 0}
+.bar{flex-direction:column;gap:0}.status{font-size:13px}.tools h2{font-size:25px}
+.tools{padding:0 14px 20px;gap:10px}.save{font-size:15px;padding:0 9px}
+summary{font-size:16px}.primary{padding:0 10px}
+footer{flex-wrap:wrap;font-size:12px}
+}
+@media(max-width:360px){.brand{font-size:16px}.brand img{width:23px;height:23px}nav{gap:10px}.swatches{gap:0;font-size:14px}.swatches span{margin-right:2px}}
+@media(forced-colors:active){button[aria-pressed=true],.install,.save,.primary{outline:2px solid Highlight}}
