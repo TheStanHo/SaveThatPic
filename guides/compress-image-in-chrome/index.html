@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Compress an Image to 500 KB or Less in Chrome | SaveThatPic</title>
+<meta name="description" content="Need a JPG under 500 KB? Try a sample, then use SaveThatPic in Chrome to compress your own photos and reuse the same limit from the right-click menu.">
+<link rel="canonical" href="https://savethatpic.stanho.dev/guides/compress-image-in-chrome/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SaveThatPic">
+<meta property="og:url" content="https://savethatpic.stanho.dev/guides/compress-image-in-chrome/">
+<meta property="og:title" content="How to Compress an Image to 500 KB or Less in Chrome">
+<meta property="og:description" content="Need a JPG under 500 KB? Try a sample, then use SaveThatPic in Chrome to compress your own photos and reuse the same limit from the right-click menu.">
+<meta property="og:image" content="https://savethatpic.stanho.dev/share.png">
+<meta property="og:image:alt" content="SaveThatPic for Chrome. Right-click to save images as JPG, PNG or WebP.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Compress an Image to 500 KB or Less in Chrome">
+<meta name="twitter:description" content="Need a JPG under 500 KB? Try a sample, then use SaveThatPic in Chrome to compress your own photos and reuse the same limit from the right-click menu.">
+<meta name="twitter:image" content="https://savethatpic.stanho.dev/share.png">
+<meta name="twitter:image:alt" content="SaveThatPic for Chrome. Right-click to save images as JPG, PNG or WebP.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Compress an image to fit an upload limit",
+      "description": "Need a JPG under 500 KB? Try a sample, then use SaveThatPic in Chrome to compress your own photos and reuse the same limit from the right-click menu.",
+      "mainEntityOfPage": "https://savethatpic.stanho.dev/guides/compress-image-in-chrome/",
+      "image": "https://savethatpic.stanho.dev/share.png",
+      "author": {"@type":"Organization","name":"SaveThatPic","url":"https://savethatpic.stanho.dev/"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"SaveThatPic","item":"https://savethatpic.stanho.dev/"},
+        {"@type":"ListItem","position":2,"name":"How to Compress an Image to 500 KB or Less in Chrome","item":"https://savethatpic.stanho.dev/guides/compress-image-in-chrome/"}
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="../../mark.png">
+<link rel="stylesheet" href="../save-webp-as-png/guide.css">
+<link rel="stylesheet" href="compress.css">
+<link rel="preload" href="../../lake.jpg" as="fetch" crossorigin>
+<link rel="icon" href="../../favicon.ico">
+<script defer src="compress.js"></script>
+</head>
+<body id="top" class="combined">
+<header><a class="brand" href="../../"><img src="../../mark.png" width="38" height="38" alt="">SaveThatPic</a>
+<a class="help" href="#steps">How it works</a>
+<a class="install" href="https://chromewebstore.google.com/detail/kdnhbplllegmpiebjmgnmkdhnbilnipo?utm_source=savethatpic&amp;utm_medium=referral&amp;utm_campaign=compress-guide" target="_blank" rel="noopener noreferrer">Add to Chrome <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></header>
+<main>
+<noscript><p>Enable JavaScript to try the sample, or follow the instructions below.</p><style>figure,.tools{display:none}</style></noscript>
+<section class="workspace">
+<div class="heading"><h1>Compress an image to <em>fit an upload limit</em></h1><p id="lead">Try a 500 KB limit on this sample JPG. With the free SaveThatPic extension, you can use the same limit on your own photos in Chrome.</p></div>
+<figure>
+<div class="frame">
+<img id="original" alt="A lakeside cabin beneath the Dolomites">
+<img id="after" alt="">
+<div class="tags"><span id="beforeSize">Original</span><span id="afterSize">JPG</span></div>
+<div class="divider"><b>‹ ›</b></div>
+<input type="range" min="0" max="100" value="50" id="slide" aria-label="Compare original on the left with compressed JPG on the right">
+</div>
+<figcaption><span>Drag to compare</span><a href="https://unsplash.com/photos/brown-house-near-body-of-water-zAjdgNXsMeg" target="_blank" rel="noopener noreferrer">Luca Bravo on Unsplash</a></figcaption>
+<button id="zoom" aria-controls="original after" hidden>Zoom in</button>
+</figure>
+<div class="tools">
+<div class="settings">
+<div id="label">Size limit</div>
+<div class="limits" role="group" aria-labelledby="label"><button data-kb="200">200 KB</button><button data-kb="500">500 KB</button><button data-kb="1000">1 MB</button><button id="choose" aria-controls="customField" aria-expanded="false">Custom</button></div>
+<label id="customField" class="custom" hidden>Limit (KB)<input aria-describedby="result spec" id="limit" type="number" inputmode="numeric" min="1" max="100000" required value="500" aria-label="Custom size limit in KB"></label>
+<label class="width">Max width <select id="width"><option value="2000">Original (2000 px)</option><option value="1200">1200 px</option><option value="800">800 px</option><option value="400">400 px</option></select></label>
+</div>
+<div class="summary">
+<div class="rail"><div></div><i></i></div>
+<div role="status" aria-live="polite" aria-atomic="true"><div id="result">Preparing sample…</div>
+<p id="spec"></p></div>
+</div>
+<button class="primary" id="download" disabled>Download sample JPG</button>
+<details id="optional"><summary>Preview a right-click preset</summary>
+<div id="recipe"><label for="name">Preset name</label>
+<input id="name" value="Upload photo" maxlength="26">
+<p>Right-click menu preview</p>
+<div class="mock"><img src="../../mark.png" width="24" height="24" alt=""><strong id="entry"></strong><span id="cap"></span></div>
+<small>Preview only. Choose Save as preset in SaveThatPic to reuse these settings from the right-click menu.</small>
+</div>
+</details>
+</div>
+</section>
+<section id="steps"><h2>How to compress an image in Chrome</h2>
+<div><ol><li>Right-click a web photo and choose <strong>SaveThatPic → More options</strong>. For a file on your computer, click the SaveThatPic toolbar icon and select <strong>Choose image</strong>.</li>
+<li>Select <strong>JPG</strong>. In <strong>Size limit (KB)</strong>, enter 500 for 500 KB, 200 for 200 KB or 1000 for 1 MB.</li>
+<li>Check the file size. If it’s over the limit, <a href="../resize-images-in-chrome/">reduce the image width</a> using <strong>Max width</strong>. Check again before choosing <strong>Download</strong>.</li></ol>
+<a id="storeLink" href="https://chromewebstore.google.com/detail/kdnhbplllegmpiebjmgnmkdhnbilnipo?utm_source=savethatpic&amp;utm_medium=referral&amp;utm_campaign=compress-guide" target="_blank" rel="noopener noreferrer">Get SaveThatPic for Chrome ↗</a></div>
+</section>
+<section id="questions"><h2>Common questions</h2><div>
+<details><summary>Is there a 500 KB shortcut?</summary><p>The built-in <strong>Email photo</strong> preset saves a JPG up to 1600 px wide and targets 500 KB. To keep the original width, open <strong>More options</strong> and leave <strong>Max width</strong> blank.</p></details>
+<details><summary>Will my photo lose detail?</summary><p>JPG compression can soften fine details. Try a higher limit if the image looks blurry. Use Zoom in on the sample to compare fine details.</p></details>
+<details><summary>Does the photo get uploaded?</summary><p>The sample runs in your browser. SaveThatPic fetches the image you choose from its host and processes it on your device.</p></details>
+</div></section>
+</main><footer><b>SaveThatPic</b><a href="../../privacy.html">Privacy</a><a href="#top">Back to top</a></footer></body></html>
