@@ -1,0 +1,85 @@
+.demo{display:grid;grid-template-columns:40% 54%;gap:24px 6%;align-items:center;margin:30px auto 0}
+.heading{grid-column:1/-1;text-align:center}
+h1{font-size:clamp(36px,4vw,58px)}
+#lead{font-size:18px;margin:14px auto 0;max-width:72ch;text-wrap:balance}
+figure{margin:0;grid-area:2/2}
+.stage{position:relative;aspect-ratio:2000/1333;display:grid;place-items:center}
+#photo{display:block;width:100%;height:auto;border-radius:14px}
+figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;color:var(--soft);font-size:14px;gap:5px;margin-top:10px}
+figcaption a,.faq a{text-decoration:underline}
+.editor{max-width:430px;width:100%;margin:auto}
+#try{font-size:28px}
+#choices{display:flex;gap:8px;margin:18px 0}
+#choices button,input,#shortcut{font:inherit;font-weight:650;color:var(--ink);background:var(--panel);border-radius:8px;border:1px solid var(--edge);min-height:46px;min-width:0}
+#choices button{flex:1}
+#choices button[aria-pressed=true],#choices button:hover,#shortcut:hover{background:var(--mint);color:var(--action);border-color:var(--action)}
+#choices button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--action)}
+#adjust,#nameRow{display:flex;align-items:center;gap:12px;font-weight:650}
+input{padding:6px 10px;caret-color:var(--action)}
+#width{width:100px;margin-left:auto}
+#hint{margin-top:4px;font-size:14px}
+#result{font-weight:700;font-size:18px;margin:20px 0 14px;border-top:1px solid var(--line);padding-top:15px}
+#action{width:100%}
+button:disabled{cursor:default;opacity:.6}
+[data-view=combined] .demo{grid-template-columns:56% 38%;max-width:1080px}
+[data-view=combined] figure{grid-area:2/1}
+[data-view=combined] .stage{background:var(--mint);outline:1px dashed var(--edge);border-radius:14px}
+[data-view=combined] #photo{width:var(--ratio);border-radius:4px}
+#measure{position:absolute;width:var(--ratio);bottom:4%;text-align:center;display:grid;place-items:center}
+#measure:before{content:"";position:absolute;width:100%;height:10px;border-inline:2px solid var(--ink);background:linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat}
+#measure span{position:relative;color:#102f2c;background:var(--lemon);padding:4px 12px;border-radius:6px;font-weight:750;white-space:nowrap}
+[data-view=combined] #adjust{flex-wrap:wrap;gap:2px;margin-top:20px}
+#range{width:100%;margin:0;padding:0;accent-color:var(--action);cursor:pointer}
+#nameRow{margin-top:14px}
+#name{flex:1}
+#menu{position:absolute;right:6%;bottom:9%;width:min(88%,310px);background:var(--panel);border-radius:12px;padding:12px;box-shadow:0 6px 24px #102f2c44}
+#menu b{display:flex;align-items:center;gap:8px;margin:0 6px 10px}
+#shortcut{background:var(--mint);width:100%;overflow-wrap:anywhere;padding:6px}
+#menu small{display:block;text-align:center;margin-top:8px}
+.how,.faq{max-width:1140px}
+@media(max-width:850px){
+body .demo,body[data-view] .demo{display:flex;flex-direction:column;margin-top:14px;gap:18px;max-width:560px}
+body[data-view] .heading{text-align:center}
+#lead{font-size:16px;margin-top:10px}
+figure{width:100%}
+.editor,body[data-view] .editor{max-width:none}
+#try{font-size:23px}
+#choices{margin:12px 0}
+figcaption{font-size:12px}
+#result{font-size:16px}
+#menu{bottom:5%}
+#menu small{font-size:12px}
+}
+@media(max-width:400px){#choices{gap:5px}#nameRow{flex-direction:column;align-items:stretch}}
+/* Keep the frame stable even when tiny JPGs round to a square. */
+#photo{position:absolute;inset:0;margin:auto;max-height:100%;object-fit:contain}
+[data-view=combined] #measure{display:flex;justify-content:center}
+@media(max-width:480px){.heading h1{font-size:31px}#lead{font-size:16px}#try{font-size:21px}}
+#reuse summary{font-size:16px;color:var(--action)}
+#reuse p{font-size:15px}
+#reuse #menu{position:static;width:100%;box-shadow:none;border:1px solid var(--line);margin-top:16px}
+#reuse #shortcut{text-align:left;padding-inline:10px}
+#reuse #menu small{color:var(--soft)}
+[data-view=combined] .editor{align-self:start}
+[data-view=combined] figure{align-self:start;position:sticky;top:18px}
+[data-view=combined] #adjust{margin-top:12px}
+[data-view=combined] #result{margin-top:14px}
+@media(max-width:850px){
+ body[data-view=combined] figure{position:relative;top:auto}
+}
+@media(max-width:440px){
+ #choices button{min-height:44px}
+ [data-view=combined] #try{font-size:20px}
+ [data-view=combined] #choices{margin:8px 0}
+ [data-view=combined] #lead{font-size:15px}
+}
+#feedback{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#retry{width:100%}
+.demo.failed{display:block}
+.failed .editor{text-align:center;margin:20px auto}
+.failed #result{border:none}
+.failed #retry{margin:auto;max-width:220px}
+.how .notice{margin:18px 0;font-size:15px;max-width:60ch}
+.how .install{display:inline-flex;text-decoration:none}
+.how+.faq{margin-top:0}
+[data-view=combined] #try{font-size:clamp(21px,2.1vw,28px)}

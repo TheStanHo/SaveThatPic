@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Resize Images Before Downloading in Chrome | SaveThatPic</title>
+<meta name="description" content="Resize images before downloading in Chrome with SaveThatPic. Try a sample photo, set a maximum width and reuse it from the right-click menu.">
+<link rel="canonical" href="https://savethatpic.stanho.dev/guides/resize-images-in-chrome/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SaveThatPic">
+<meta property="og:url" content="https://savethatpic.stanho.dev/guides/resize-images-in-chrome/">
+<meta property="og:title" content="How to Resize Images Before Downloading in Chrome">
+<meta property="og:description" content="Resize images before downloading in Chrome with SaveThatPic. Try a sample photo, set a maximum width and reuse it from the right-click menu.">
+<meta property="og:image" content="https://savethatpic.stanho.dev/share.png">
+<meta property="og:image:alt" content="SaveThatPic for Chrome. Right-click to save images as JPG, PNG or WebP.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Resize Images Before Downloading in Chrome">
+<meta name="twitter:description" content="Resize images before downloading in Chrome with SaveThatPic. Try a sample photo, set a maximum width and reuse it from the right-click menu.">
+<meta name="twitter:image" content="https://savethatpic.stanho.dev/share.png">
+<meta name="twitter:image:alt" content="SaveThatPic for Chrome. Right-click to save images as JPG, PNG or WebP.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to Resize Images Before Downloading in Chrome",
+      "description": "Resize images before downloading in Chrome with SaveThatPic. Try a sample photo, set a maximum width and reuse it from the right-click menu.",
+      "mainEntityOfPage": "https://savethatpic.stanho.dev/guides/resize-images-in-chrome/",
+      "image": "https://savethatpic.stanho.dev/share.png",
+      "author": {"@type":"Organization","name":"SaveThatPic","url":"https://savethatpic.stanho.dev/"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"SaveThatPic","item":"https://savethatpic.stanho.dev/"},
+        {"@type":"ListItem","position":2,"name":"How to Resize Images Before Downloading in Chrome","item":"https://savethatpic.stanho.dev/guides/resize-images-in-chrome/"}
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="../../favicon.ico">
+<link rel="stylesheet" href="../save-webp-as-png/guide.css">
+<link rel="stylesheet" href="resize.css">
+<script defer src="resize.js"></script>
+</head>
+<body id="top" data-view="combined">
+<header>
+<a class="brand" href="../../"><img src="../../mark.png" width="38" height="38" alt="">SaveThatPic</a>
+<a class="help" href="#faq">FAQ</a>
+<a class="install" href="https://chromewebstore.google.com/detail/kdnhbplllegmpiebjmgnmkdhnbilnipo?utm_source=savethatpic&amp;utm_medium=referral&amp;utm_campaign=resize-guide" aria-label="Add to Chrome (opens in a new tab)" target="_blank" rel="noopener noreferrer">Add to Chrome <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+</header>
+<main>
+<section class="demo">
+<div class="heading">
+<h1>Resize images <em>before you download</em> in Chrome</h1>
+<p id="lead">With SaveThatPic installed, right-click an image in Chrome, choose <strong>SaveThatPic → More options</strong> and set <strong>Max width</strong> before downloading.</p>
+</div>
+<figure>
+<div class="stage">
+<img id="photo" hidden width="2000" height="1333" alt="Wooden boathouse beneath the mountains at Lago di Braies">
+<div id="measure" hidden><span></span></div>
+<div id="menu" hidden>
+<b><img width="24" height="24" src="../../mark.png" alt="">SaveThatPic</b>
+<button id="shortcut" disabled></button>
+<small>Sample menu · Downloads a JPG</small>
+</div>
+</div>
+<figcaption><span id="original">Loading photo…</span><a href="https://unsplash.com/photos/brown-house-near-body-of-water-zAjdgNXsMeg" target="_blank" rel="noopener noreferrer">Luca Bravo on Unsplash</a></figcaption>
+</figure>
+<div class="editor">
+<h2 id="try">Try it on the sample photo</h2>
+<div id="choices" role="group" aria-label="Quick widths in pixels">
+<button>400</button><button>800</button><button>1200</button><button>1920</button>
+</div>
+<div id="adjust">
+<label for="width">Max width (px)</label>
+<input id="width" type="number" value="1200" min="1" max="2000" inputmode="numeric" aria-describedby="hint result">
+<input id="range" type="range" min="1" max="2000" value="1200" aria-label="Maximum width in pixels" hidden>
+</div>
+<p id="hint">Pick a width or drag the slider. The outline shows the original size.</p>
+<div id="nameRow" hidden><label for="name">Preset name</label><input id="name" value="Blog photo" maxlength="24"></div>
+<div id="result">Preparing sample…</div>
+<div id="feedback" role="status" aria-atomic="true"></div>
+<button id="retry" class="save" hidden>Try again</button>
+<button id="action" class="save" disabled>Download sample JPG</button>
+<details id="reuse" hidden>
+<summary>Use the same width next time</summary>
+<p>Before downloading, choose <strong>Save as preset</strong> and name it “Blog photo”. Next time, right-click an image and choose <strong>SaveThatPic → Blog photo</strong>. Try a name below. This demo won’t save your settings.</p>
+</details>
+</div>
+</section>
+<section class="how">
+<h2>Resize an image from a website</h2>
+<div>
+<ol>
+<li>Add SaveThatPic to Chrome on your computer.</li>
+<li>Right-click an image and choose <strong>SaveThatPic → More options</strong>.</li>
+<li>Set <strong>Max width</strong> and choose <strong>Download</strong>. For example, a width of 1200 px takes the sample photo from 2000 × 1333 to 1200 × 800 px.</li>
+</ol>
+<p class="notice">On your first web save, review how SaveThatPic uses the image address before continuing.</p>
+<a class="install" href="https://chromewebstore.google.com/detail/kdnhbplllegmpiebjmgnmkdhnbilnipo?utm_source=savethatpic&amp;utm_medium=referral&amp;utm_campaign=resize-guide" aria-label="Add to Chrome (opens in a new tab)" target="_blank" rel="noopener noreferrer">Add to Chrome <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+</div>
+</section>
+<section class="faq" id="faq"><h2>Common questions</h2><div>
+<details><summary>Will my image look stretched or cropped?</summary><p>No. SaveThatPic adjusts the height to keep the same proportions. Images narrower than your chosen width stay at their original dimensions.</p></details>
+<details><summary>How do I get under an upload limit?</summary><p>Width controls the dimensions in pixels. For a limit in KB, open <strong>More options</strong>, enter the size limit and check the preview. For photos, try <a href="../save-webp-as-jpg/">saving as JPG</a>. Reduce the width further if needed.</p></details>
+<details><summary>Can I keep a transparent background?</summary><p>Yes. <a href="../save-webp-as-png/">Save as PNG</a> to keep transparent areas. JPG fills them with white.</p></details>
+</div></section>
+</main>
+<footer><b>SaveThatPic</b><a href="../../privacy.html">Privacy</a><a href="#top">Back to top</a></footer>
+</body></html>
