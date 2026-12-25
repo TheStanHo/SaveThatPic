@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JPG vs PNG vs WebP — Which Should You Save? | SaveThatPic</title>
+<meta name="description" content="Compare JPG, PNG and WebP file sizes and transparency on two sample images. Learn how to save your preferred format from Chrome’s right-click menu.">
+<link rel="canonical" href="https://savethatpic.stanho.dev/guides/jpg-vs-png-vs-webp/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SaveThatPic">
+<meta property="og:url" content="https://savethatpic.stanho.dev/guides/jpg-vs-png-vs-webp/">
+<meta property="og:title" content="JPG vs PNG vs WebP — Which Should You Save?">
+<meta property="og:description" content="Compare JPG, PNG and WebP file sizes and transparency on two sample images. Learn how to save your preferred format from Chrome’s right-click menu.">
+<meta property="og:image" content="https://savethatpic.stanho.dev/share.png">
+<meta property="og:image:alt" content="SaveThatPic for Chrome. Right-click to save images as JPG, PNG or WebP.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JPG vs PNG vs WebP — Which Should You Save?">
+<meta name="twitter:description" content="Compare JPG, PNG and WebP file sizes and transparency on two sample images. Learn how to save your preferred format from Chrome’s right-click menu.">
+<meta name="twitter:image" content="https://savethatpic.stanho.dev/share.png">
+<meta name="twitter:image:alt" content="SaveThatPic for Chrome. Right-click to save images as JPG, PNG or WebP.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Should I save as JPG, PNG or WebP?",
+      "description": "Compare JPG, PNG and WebP file sizes and transparency on two sample images. Learn how to save your preferred format from Chrome’s right-click menu.",
+      "mainEntityOfPage": "https://savethatpic.stanho.dev/guides/jpg-vs-png-vs-webp/",
+      "image": "https://savethatpic.stanho.dev/share.png",
+      "author": {"@type":"Organization","name":"SaveThatPic","url":"https://savethatpic.stanho.dev/"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"SaveThatPic","item":"https://savethatpic.stanho.dev/"},
+        {"@type":"ListItem","position":2,"name":"JPG vs PNG vs WebP — Which Should You Save?","item":"https://savethatpic.stanho.dev/guides/jpg-vs-png-vs-webp/"}
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="../../mark.png">
+<link rel="stylesheet" href="../save-webp-as-png/guide.css">
+<link rel="stylesheet" href="formats.css">
+
+<script defer src="../save-webp-as-png/lighthouse.js"></script>
+<script defer src="formats.js"></script>
+</head>
+<body class="compare combined" id="top">
+<header>
+<a class="brand" href="../../"><img src="../../mark.png" width="38" height="38" alt="">SaveThatPic</a>
+<a class="help" href="#steps">How it works</a>
+<a class="install" href="https://chromewebstore.google.com/detail/kdnhbplllegmpiebjmgnmkdhnbilnipo?utm_source=savethatpic&amp;utm_medium=referral&amp;utm_campaign=format-guide" target="_blank" rel="noopener noreferrer">Add to Chrome <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+</header>
+<main>
+<section id="demo">
+<div class="heading"><h1>Should I save as <em>JPG, PNG or WebP?</em></h1>
+<p class="intro" id="lead">Try JPG for photo uploads, PNG for transparent graphics or WebP for smaller web images. Pick a task to compare the files.</p></div>
+<noscript><style>#demo> :is(#goals,figure,#panel){display:none}</style><p>Enable JavaScript to try the samples, or follow the steps below.</p></noscript>
+<div id="goals" role="group" aria-label="What do you need?">
+<button data-goal="jpg">Upload a photo</button>
+<button data-goal="png">Keep transparency</button>
+<button data-goal="webp">Smaller web file</button>
+</div>
+<figure>
+<div id="stage">
+<img id="picture" alt="">
+</div>
+<figcaption><span id="original"></span><a id="credit" href="https://unsplash.com/photos/brown-house-near-body-of-water-zAjdgNXsMeg" target="_blank" rel="noopener noreferrer">Luca Bravo on Unsplash</a><span id="artCredit" hidden>SaveThatPic illustration</span></figcaption>
+</figure>
+<div id="panel">
+<h2 id="question">Compare file sizes</h2>
+<div id="formats" role="group" aria-label="Choose a file type">
+<button data-format="jpg"><span>JPG<strong aria-hidden="true">Selected</strong></span><b hidden>Recommended</b><small></small></button>
+<button data-format="png"><span>PNG<strong aria-hidden="true">Selected</strong></span><b hidden>Recommended</b><small></small></button>
+<button data-format="webp"><span>WebP<strong aria-hidden="true">Selected</strong></span><b hidden>Recommended</b><small></small></button>
+</div>
+<div id="result" role="status" aria-atomic="true"><strong id="file">Preparing sample…</strong><p id="reason"></p></div>
+<button id="save" class="primary" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download sample</span></button>
+<button id="retry" hidden>Try again</button>
+</div>
+</section>
+<section class="how" id="steps">
+<h2>How to save an image as a different file type in Chrome</h2>
+<ol><li><a href="https://chromewebstore.google.com/detail/kdnhbplllegmpiebjmgnmkdhnbilnipo?utm_source=savethatpic&amp;utm_medium=referral&amp;utm_campaign=format-guide" target="_blank" rel="noopener noreferrer">Add the free SaveThatPic extension to Chrome</a>.</li>
+<li>Right-click an image on a website and open <strong>SaveThatPic</strong>.</li>
+<li>Choose <strong>Save as JPG</strong>, <strong>Save as PNG</strong> or <strong>Save as WebP</strong>.</li></ol>
+</section>
+<section class="faq"><h2>Common questions</h2><div>
+<details><summary>Is JPG the same as JPEG?</summary><p>Yes. Both are JPEG files. Renaming a .webp file to .jpg won’t convert it.</p></details>
+<details><summary>Which format keeps transparency?</summary><p>PNG and WebP can keep transparent areas. JPG fills them with white. Converting a JPG back to PNG or WebP won’t restore lost transparency. <a href="../save-webp-as-png/">See how to save a transparent PNG</a>.</p></details>
+<details><summary>What if the file is too large?</summary><p>For photos, try <a href="../save-webp-as-jpg/">saving as JPG</a>. In <strong>More options</strong>, <a href="../resize-images-in-chrome/">reduce the width</a> or <a href="../compress-image-in-chrome/">set a file size limit</a>.</p></details>
+</div></section>
+</main>
+<footer><b>SaveThatPic</b><a href="../../privacy.html">Privacy</a><a href="#top">Back to top</a></footer>
+</body></html>

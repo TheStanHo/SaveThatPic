@@ -232,3 +232,5 @@ header .install{text-decoration:none;display:inline-flex;align-items:center;just
  #invite{flex-direction:column;text-wrap:balance}
 }
 #context span{text-wrap:balance}
+#path-format b{font-size:11px;white-space:nowrap}
+@media(max-width:760px){#path-format b{display:none}}
