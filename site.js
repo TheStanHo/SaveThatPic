@@ -17,6 +17,8 @@ const picture='<img class="pic" alt="Wooden boathouse on a mountain lake in the 
 const menu='<div class="menu"><div><img src="mark.png" alt="">SaveThatPic</div>'+formats(true)+'<button id="preset">Thumbnail · JPG · 400 px max</button><button id="more">More options…'+icon('M9 5l7 7-7 7')+'</button></div>';
 
 let rev=0,url,timer,fmt='jpg',thumb=false,width=2000,quality=92,split=50;
+// Menu recipes and custom editor settings are independent.
+let custom;
 function build(a,focus=false){
  clearTimeout(timer);
  document.body.className=a?'v1':'v3';
@@ -49,26 +51,29 @@ function build(a,focus=false){
   }
  };
 
- function render(delay=0){
+ function render(delay=0,tip=a?(thumb?'thumb':fmt):'resize'){
   clearTimeout(timer);
   const id=++rev, f=fmt, w=width, q=quality;
   const unchanged=!opened && f==='jpg' && w===2000 && q===92;
   for(const el of document.querySelectorAll('[data-fmt]')){
    el.setAttribute('aria-pressed',String((!a||!thumb)&&f===el.dataset.fmt));
   }
-  $('#choice').textContent=title[f];
+  updateHint(tip);
+  if($('#choice')) $('#choice').textContent=title[f];
   if(a)$('#preset').setAttribute('aria-pressed',String(thumb));
   else{
    $('#quality').hidden=f==='png';
    $('#png').hidden=f!=='png';
    $('#quality strong').textContent=q+'%';
    $('#q').setAttribute('aria-valuetext',q+'%');
-   $('#after').textContent='Preparing…';
-   $('canvas').hidden=true;
+   if(!delay){
+     $('#after').textContent='Preparing…';
+     $('canvas').hidden=true;
+   }
   }
   button.setAttribute('aria-disabled','true');
   label.textContent='Save sample '+title[f];
-  status.textContent='Preparing '+title[f]+'…';
+  if(!delay)status.textContent='Preparing '+title[f]+'…';
   timer=setTimeout(async()=>{
    try{
     let blob=original;
@@ -108,24 +113,34 @@ function build(a,focus=false){
  }
  for(const item of document.querySelectorAll('[data-fmt]')){
   item.onclick=()=>{
+   updateHint(item.dataset.fmt);
    if(item.dataset.fmt===fmt&&!thumb&&button.getAttribute('aria-disabled')==='false')return;
    fmt=item.dataset.fmt;
    thumb=false;
-   render();
+   if(a){width=photo.naturalWidth;quality=92;opened=false}
+   render(0,fmt);
   };
  }
  if(a){
   $('#more').onclick=$('#edit').onclick=event=>{
    returnTo='#'+event.currentTarget.id;
    // Start with a meaningful comparison, but respect a selected thumbnail.
-   if(!opened&&!thumb){width=1200;quality=75}
+   if(!thumb && custom){
+     ({width,quality}=custom);
+   }else if(!opened&&!thumb){width=1200;quality=75}
    opened=true;
    build(false,true);
   };
   $('#preset').onclick=()=>{fmt='jpg';thumb=true;width=400;quality=92;render()};
   $('.pic').oncontextmenu=e=>{e.preventDefault();$('.menu button').focus()};
  }else{
-  $('#back').onclick=()=>build(true,true);
+  $('#back').onclick=()=>{
+    custom={width,quality};
+    width=thumb?400:photo.naturalWidth;
+    quality=92;
+    opened=false;
+    build(true,true);
+  };
   const slider=$('#slide');
   slider.oninput=()=>{
    split=slider.value;
@@ -134,7 +149,7 @@ function build(a,focus=false){
   };
   slider.oninput();
   $('#width').onchange=e=>{width=Number(e.target.value);thumb=false;render()};
-  $('#q').oninput=e=>{quality=Number(e.target.value);thumb=false;render(90)};
+  $('#q').oninput=e=>{quality=Number(e.target.value);thumb=false;render(200,fmt==='webp'?'webQuality':'quality')};
  }
  render();
  if(focus){
@@ -153,8 +168,32 @@ async function start(){
   await photo.decode();
   build(true);
  }catch{
-  $('#surface').innerHTML='<p role="alert">The sample photo couldn’t load. <button id="retry">Try again</button></p>';
+    $('.hint').hidden=true;
+    $('#surface').innerHTML='<div class="fallback" role="alert">The sample photo couldn’t load. You can still explore the image guides below. <button id="retry">Try again</button></div>';
   $('#retry').onclick=()=>location.reload();
  }
 }
+// Keep the guide list visible. The sample itself selects one relevant tip.
+const tips={
+  jpg:['JPG works well for photos.', 'WebP to JPG guide', 'jpg'],
+  png:['PNG keeps existing transparency.', 'WebP to PNG guide', 'png'],
+  webp:['WebP can make photos smaller for the web.', 'Explore all guides'],
+  thumb:['This preset saves a JPG up to 400 px wide. Create your own in the extension under More options.', 'Resizing guide', 'resize'],
+  quality:['Lower the quality to reduce file size.', 'Adjust JPG quality', 'jpg'],
+  webQuality:['Lower WebP quality to reduce file size.', 'Explore all guides'],
+  resize:['Set a maximum width and the height adjusts automatically.', 'Resizing guide', 'resize']
+};
+function updateHint(key){
+  const hint=$('#context');
+  if(hint.dataset.tip===key)return;
+  const [message,label,guide]=tips[key];
+  hint.dataset.tip=key;
+  hint.querySelector('span').textContent=message;
+  const link=hint.querySelector('a');
+  link.textContent=label;
+  link.href=guide?$('#path-'+guide+' a').href:'#guides';
+  hint.hidden=false;
+}
+
+if(typeof lighthouse==='string') $('#beacon').src=lighthouse;
 start();
